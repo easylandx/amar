@@ -1,0 +1,682 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎭 Humor Amarillo – Despedidas Épicas en Madrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --hot-pink: #FF2D78;
+    --electric-blue: #00C6FF;
+    --lime: #A8FF3E;
+    --orange: #FF6B00;
+    --purple: #9B00FF;
+    --dark: #1A0A2E;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(26,10,46,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--yellow);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 24px; gap: 16px;
+  }
+  .topbar .logo {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.5rem; color: var(--yellow);
+    text-decoration: none; white-space: nowrap;
+  }
+  .topbar-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .topbar-links a {
+    text-decoration: none; font-weight: 800; font-size: .85rem;
+    padding: 6px 14px; border-radius: 50px;
+    transition: all .2s;
+  }
+  .btn-tel { background: var(--lime); color: var(--dark); }
+  .btn-tel:hover { background: var(--yellow); transform: scale(1.05); }
+  .btn-wa { background: #25D366; color: white; }
+  .btn-wa:hover { background: #1da851; transform: scale(1.05); }
+  .btn-reserva { background: var(--hot-pink); color: white; }
+  .btn-reserva:hover { background: #e0005f; transform: scale(1.05); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 100px 24px 60px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,214,0,.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(255,45,120,.25) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(0,198,255,.15) 0%, transparent 60%),
+      var(--dark);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🎉🥂🎊🔥💛😏🎭';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    font-size: 5rem; opacity: .04;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 40px;
+    pointer-events: none;
+  }
+  .hero-badge {
+    background: var(--yellow); color: var(--dark);
+    font-weight: 900; font-size: .85rem;
+    padding: 6px 18px; border-radius: 50px;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px; display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{transform:scale(1);} 50%{transform:scale(1.05);}
+  }
+  .hero h1 {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--yellow), var(--hot-pink), var(--electric-blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 640px; color: #ccc; margin-bottom: 36px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .cta-main {
+    background: linear-gradient(135deg, var(--hot-pink), var(--purple));
+    color: white; font-weight: 900; font-size: 1.1rem;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 30px rgba(255,45,120,.4);
+  }
+  .cta-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,45,120,.6); }
+  .cta-wa {
+    background: #25D366; color: white; font-weight: 900; font-size: 1.1rem;
+    padding: 16px 36px; border-radius: 50px;
+    text-decoration: none; transition: transform .2s;
+  }
+  .cta-wa:hover { transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap; justify-content: center;
+    margin-top: 50px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Boogaloo', cursive; font-size: 2.5rem;
+    color: var(--yellow); line-height: 1;
+  }
+  .stat-lbl { font-size: .8rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-weight: 900; font-size: .8rem; letter-spacing: 3px;
+    text-transform: uppercase; display: inline-block;
+    padding: 4px 14px; border-radius: 50px; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub { color: #bbb; font-size: 1.05rem; max-width: 620px; line-height: 1.7; margin-bottom: 40px; }
+
+  /* ── HECHOS SORPRENDENTES ── */
+  .hechos { background: linear-gradient(135deg, #1a0a2e 0%, #0d1b4b 100%); }
+  .hechos .section-tag { background: var(--electric-blue); color: var(--dark); }
+  .hechos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .hecho-card {
+    border-radius: 20px; padding: 28px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .25s;
+  }
+  .hecho-card:hover { transform: translateY(-6px); }
+  .hecho-card:nth-child(1) { background: linear-gradient(135deg, #FF6B00, #FFD600); color: var(--dark); }
+  .hecho-card:nth-child(2) { background: linear-gradient(135deg, #FF2D78, #9B00FF); }
+  .hecho-card:nth-child(3) { background: linear-gradient(135deg, #00C6FF, #00FF88); color: var(--dark); }
+  .hecho-card:nth-child(4) { background: linear-gradient(135deg, #A8FF3E, #FFD600); color: var(--dark); }
+  .hecho-card:nth-child(5) { background: linear-gradient(135deg, #9B00FF, #FF2D78); }
+  .hecho-card:nth-child(6) { background: linear-gradient(135deg, #FF6B00, #FF2D78); }
+  .hecho-emoji { font-size: 2.5rem; margin-bottom: 12px; }
+  .hecho-card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 8px; }
+  .hecho-card p { font-size: .92rem; line-height: 1.6; opacity: .88; }
+
+  /* ── ACTIVIDADES ── */
+  .actividades { background: linear-gradient(160deg, #0a0018, #1a0035); }
+  .actividades .section-tag { background: var(--hot-pink); color: white; }
+  .acts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .act-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 28px 22px;
+    text-align: center; transition: all .25s;
+  }
+  .act-card:hover {
+    background: rgba(255,214,0,.1);
+    border-color: var(--yellow);
+    transform: scale(1.03);
+  }
+  .act-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .act-card h3 { font-weight: 900; font-size: 1.05rem; color: var(--yellow); margin-bottom: 6px; }
+  .act-card p { font-size: .88rem; color: #bbb; line-height: 1.6; }
+
+  /* ── PACKS ── */
+  .packs { background: linear-gradient(135deg, #0d0030, #200040); }
+  .packs .section-tag { background: var(--lime); color: var(--dark); }
+  .packs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .pack-card {
+    border-radius: 24px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .pack-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .pack-header {
+    padding: 28px 24px 20px;
+    display: flex; flex-direction: column;
+  }
+  .pack-card:nth-child(1) .pack-header { background: linear-gradient(135deg, #FF6B00, #FFD600); color: var(--dark); }
+  .pack-card:nth-child(2) .pack-header { background: linear-gradient(135deg, #9B00FF, #FF2D78); }
+  .pack-card:nth-child(3) .pack-header { background: linear-gradient(135deg, #00C6FF, #0044FF); }
+  .pack-card:nth-child(4) .pack-header { background: linear-gradient(135deg, #A8FF3E, #00C6FF); color: var(--dark); }
+  .pack-price {
+    font-family: 'Boogaloo', cursive; font-size: 3rem; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pack-price span { font-size: 1.1rem; font-weight: 900; }
+  .pack-name { font-weight: 900; font-size: 1.15rem; margin-bottom: 8px; }
+  .pack-body {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    border-top: none;
+    padding: 20px 24px 24px;
+    flex: 1; display: flex; flex-direction: column; gap: 10px;
+    border-radius: 0 0 24px 24px;
+  }
+  .pack-feat {
+    font-size: .9rem; color: #ccc;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .pack-feat::before { content: '✓'; color: var(--lime); font-weight: 900; flex-shrink: 0; }
+  .pack-cta {
+    display: block; text-align: center;
+    margin-top: 16px; padding: 12px;
+    background: white; color: var(--dark);
+    font-weight: 900; border-radius: 12px;
+    text-decoration: none; font-size: .95rem;
+    transition: opacity .2s;
+  }
+  .pack-cta:hover { opacity: .85; }
+
+  /* ── FINCA ── */
+  .finca { background: linear-gradient(135deg, #001a00, #003300); }
+  .finca .section-tag { background: var(--lime); color: var(--dark); }
+  .finca-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  @media(max-width:700px){.finca-grid{grid-template-columns:1fr;}}
+  .finca-facts {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px;
+  }
+  .finca-fact {
+    background: rgba(168,255,62,.1);
+    border: 1px solid rgba(168,255,62,.3);
+    border-radius: 14px; padding: 16px;
+    text-align: center;
+  }
+  .finca-fact .num {
+    font-family: 'Boogaloo', cursive; font-size: 1.8rem; color: var(--lime);
+  }
+  .finca-fact .lbl { font-size: .8rem; color: #aaa; }
+  .finca-video {
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(168,255,62,.2);
+  }
+  .finca-video iframe { width: 100%; height: 300px; border: none; display: block; }
+
+  /* ── POR QUE ── */
+  .porque { background: linear-gradient(135deg, #1a0010, #0a0030); }
+  .porque .section-tag { background: var(--hot-pink); color: white; }
+  .porque-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px;
+  }
+  .porque-item {
+    padding: 24px; border-radius: 16px;
+    background: rgba(255,255,255,.05);
+    border-left: 4px solid var(--hot-pink);
+    transition: border-color .2s, background .2s;
+  }
+  .porque-item:hover {
+    background: rgba(255,45,120,.08);
+    border-left-color: var(--yellow);
+  }
+  .porque-item:nth-child(2n) { border-left-color: var(--electric-blue); }
+  .porque-item:nth-child(3n) { border-left-color: var(--lime); }
+  .porque-ico { font-size: 2rem; margin-bottom: 10px; }
+  .porque-item h3 { font-weight: 900; font-size: 1rem; margin-bottom: 6px; color: var(--yellow); }
+  .porque-item p { font-size: .88rem; color: #bbb; line-height: 1.6; }
+
+  /* ── CTA RESERVA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--hot-pink) 0%, var(--purple) 50%, var(--electric-blue) 100%);
+    text-align: center; padding: 80px 24px;
+  }
+  .cta-section h2 {
+    font-family: 'Boogaloo', cursive; font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 14px; color: white;
+  }
+  .cta-section p { font-size: 1.1rem; color: rgba(255,255,255,.85); margin-bottom: 36px; max-width: 560px; margin-inline: auto; }
+  .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-big {
+    padding: 18px 40px; border-radius: 50px;
+    font-weight: 900; font-size: 1.1rem;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+  }
+  .btn-big:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .btn-white { background: white; color: var(--hot-pink); }
+  .btn-dark { background: var(--dark); color: var(--yellow); }
+
+  /* ── CONTACTO ── */
+  .contacto { background: var(--dark); border-top: 3px solid var(--yellow); }
+  .contacto-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 24px;
+    margin-top: 40px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,.06);
+    border-radius: 18px; padding: 28px 22px;
+    text-align: center; border: 1px solid rgba(255,255,255,.1);
+    transition: transform .2s;
+  }
+  .contact-card:hover { transform: translateY(-4px); }
+  .contact-card a { text-decoration: none; color: inherit; }
+  .contact-icon { font-size: 2.4rem; margin-bottom: 10px; }
+  .contact-card h3 { font-weight: 900; font-size: .9rem; color: #aaa; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .contact-card p { font-size: 1.05rem; font-weight: 800; color: var(--yellow); }
+  .contact-card .sub { font-size: .82rem; color: #888; margin-top: 4px; font-weight: 400; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0018; text-align: center; padding: 28px 24px;
+    border-top: 1px solid rgba(255,255,255,.08); color: #666; font-size: .85rem;
+  }
+  footer a { color: var(--yellow); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── FLOATING WA ── */
+  .float-wa {
+    position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+    background: #25D366; color: white;
+    border-radius: 50%; width: 62px; height: 62px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,.5);
+    transition: transform .2s;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+
+  @media(max-width:600px){
+    .topbar-links { gap: 6px; }
+    .topbar-links a { font-size: .75rem; padding: 5px 10px; }
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a href="https://humoramarillodespedidas.com/" target="_blank" class="logo">🌟 Humor Amarillo</a>
+  <div class="topbar-links">
+    <a href="tel:628403004" class="btn-tel">📞 628 403 004</a>
+    <a href="https://api.whatsapp.com/send?phone=34628403004&text=Hola%2C%20quiero%20info%20sobre%20despedidas" target="_blank" class="btn-wa">💬 WhatsApp</a>
+    <a href="https://humoramarillodespedidas.com/contacto/" target="_blank" class="btn-reserva">🎉 RESERVAR</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⚡ +15 años haciendo despedidas épicas en Madrid</div>
+  <h1>La despedida<br>que nadie olvidará 😏</h1>
+  <p>Humor amarillo: risas sin filtro, picardía controlada y momentos que se cuentan en cada reunión familiar para siempre. Para grupos que van en serio cuando dicen que quieren pasárselo bien.</p>
+  <div class="hero-btns">
+    <a href="https://humoramarillodespedidas.com/contacto/" target="_blank" class="cta-main">🔥 Quiero mi despedida épica</a>
+    <a href="https://api.whatsapp.com/send?phone=34628403004&text=Hola%2C%20quiero%20información%20sobre%20despedidas" target="_blank" class="cta-wa">💬 Consultar por WhatsApp</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">+15</div><div class="stat-lbl">Años de experiencia</div></div>
+    <div class="stat"><div class="stat-num">55€</div><div class="stat-lbl">Pack desde / persona</div></div>
+    <div class="stat"><div class="stat-num">30'</div><div class="stat-lbl">De Madrid (finca privada)</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">Vecinos que te molesten</div></div>
+  </div>
+</section>
+
+<!-- HECHOS SORPRENDENTES -->
+<section class="hechos">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">💡 Lo que NO sabías</span>
+      <h2 class="section-title" style="color:var(--electric-blue)">Datos & hechos que te van a sorprender</h2>
+      <p class="section-sub">Lo que hace diferente a Humor Amarillo de todo lo demás que has visto por ahí.</p>
+    </div>
+    <div class="hechos-grid">
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">🤫</div>
+        <h3>El "humor amarillo" es una categoría propia</h3>
+        <p>No es simplemente una despedida de soltera normal. Es una gama de actividades diseñadas específicamente para provocar situaciones comprometidas y bochornos controlados, con picardía pero sin cruzar ninguna línea.</p>
+      </div>
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">🏰</div>
+        <h3>Finca privada a solo 30 minutos de Madrid</h3>
+        <p>En Yeles, Toledo. Espacio exclusivo, completamente cerrado, sin vecinos ni miradas extrañas. Vuestro espacio, vuestras normas. Y con opción de alojamiento incluido para los que se queden a dormir.</p>
+      </div>
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">🦑</div>
+        <h3>El Juego del Calamar en versión gamberra</h3>
+        <p>Han creado su propia experiencia inspirada en la serie con muñeca Drag incluida y castigadores. La gymkana más descontrolada que puedes vivir en una despedida, prueba tras prueba.</p>
+      </div>
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">👫</div>
+        <h3>Para todos: soltera, soltero y mixtas</h3>
+        <p>La mayoría de empresas se especializan en uno u otro. Humor Amarillo tiene actividades diseñadas para los tres tipos de grupo, con el mismo nivel de cachondeo garantizado.</p>
+      </div>
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">🎭</div>
+        <h3>Presentadores profesionales incluidos</h3>
+        <p>No te quedas solo con un folio de instrucciones. Hay animadores y guías que conducen la experiencia y se aseguran de que nadie salga ileso (de la risa, claro).</p>
+      </div>
+      <div class="hecho-card reveal">
+        <div class="hecho-emoji">💰</div>
+        <h3>Todo incluido desde 55€ por persona</h3>
+        <p>Actividades + comida o cena por solo 55€/persona. Sin letras pequeñas. Y el pack con alojamiento sale a 115€/persona todo incluido. Difícil encontrar algo similar en Madrid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section class="actividades">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">🎪 Qué os espera</span>
+      <h2 class="section-title">Actividades de humor amarillo</h2>
+      <p class="section-sub">No es el típico listado aburrido. Esto va de equilibrio comprometido, caídas épicas y momentos que acaban de fondo de pantalla en el grupo de WhatsApp.</p>
+    </div>
+    <div class="acts-grid">
+      <div class="act-card reveal">
+        <div class="act-icon">🦑</div>
+        <h3>Juego del Calamar</h3>
+        <p>La gymkana más gamberra del mercado inspirada en la serie. Con muñeca Drag y castigadores.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-icon">🏊</div>
+        <h3>Piscina Party</h3>
+        <p>Actividades acuáticas en la finca privada. Diversión sin límites y con mucho cachondeo asegurado.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-icon">⛓️</div>
+        <h3>Encadenados</h3>
+        <p>Juego de convivencia forzada para el grupo. El protagonista y su acompañante lo van a pasar "bien".</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-icon">🎭</div>
+        <h3>Retos y juegos</h3>
+        <p>Arsenal de pruebas donde el objetivo es poner rojo al protagonista del día sin que nadie quede ileso.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-icon">🍽️</div>
+        <h3>Comida / Cena incluida</h3>
+        <p>Las experiencias incluyen comida o cena. Todo en el mismo espacio privado, sin desplazamientos extra.</p>
+      </div>
+      <div class="act-card reveal">
+        <div class="act-icon">🌙</div>
+        <h3>Pack día + noche</h3>
+        <p>Para los que quieren aprovechar al máximo: actividades de día y plan de noche en Madrid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKS -->
+<section class="packs">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">🎁 Packs todo incluido</span>
+      <h2 class="section-title">Elige tu pack, nosotros hacemos el resto</h2>
+      <p class="section-sub">Sin sorpresas, sin extras ocultos. Precio cerrado por persona, todo dentro.</p>
+    </div>
+    <div class="packs-grid">
+      <div class="pack-card reveal">
+        <div class="pack-header">
+          <div class="pack-price">55€<span>/persona</span></div>
+          <div class="pack-name">Humor Amarillo + Comida o Cena</div>
+        </div>
+        <div class="pack-body">
+          <div class="pack-feat">Actividades de Humor Amarillo</div>
+          <div class="pack-feat">Comida o cena incluida</div>
+          <div class="pack-feat">Finca privada en Yeles</div>
+          <div class="pack-feat">Animadores profesionales</div>
+          <a href="https://humoramarillodespedidas.com/pack-humor-amarillo-comida-cena/" target="_blank" class="pack-cta">Ver este pack →</a>
+        </div>
+      </div>
+      <div class="pack-card reveal">
+        <div class="pack-header">
+          <div class="pack-price">115€<span>/persona</span></div>
+          <div class="pack-name">Humor Amarillo + Alojamiento</div>
+        </div>
+        <div class="pack-body">
+          <div class="pack-feat">Todo del pack anterior</div>
+          <div class="pack-feat">Noche en la finca privada</div>
+          <div class="pack-feat">Sin preocuparse del regreso</div>
+          <div class="pack-feat">Experiencia completa</div>
+          <a href="https://humoramarillodespedidas.com/pack-humor-amarillo-alojamiento/" target="_blank" class="pack-cta">Ver este pack →</a>
+        </div>
+      </div>
+      <div class="pack-card reveal">
+        <div class="pack-header">
+          <div class="pack-name" style="font-size:1.3rem;margin-top:8px">Pack Humor Amarillo<br>+ Encadenados + Comida/Cena</div>
+        </div>
+        <div class="pack-body">
+          <div class="pack-feat">Humor amarillo completo</div>
+          <div class="pack-feat">Juego de Encadenados</div>
+          <div class="pack-feat">Comida o cena incluida</div>
+          <div class="pack-feat">Doble dosis de cachondeo</div>
+          <a href="https://humoramarillodespedidas.com/pack-humor-amarillo-encadenados-comida-cena/" target="_blank" class="pack-cta">Ver este pack →</a>
+        </div>
+      </div>
+      <div class="pack-card reveal">
+        <div class="pack-header">
+          <div class="pack-name" style="font-size:1.3rem;margin-top:8px">Pack Día y Noche<br>Lo máximo de lo máximo</div>
+        </div>
+        <div class="pack-body">
+          <div class="pack-feat">Actividades durante el día</div>
+          <div class="pack-feat">Plan de noche en Madrid</div>
+          <div class="pack-feat">La experiencia más completa</div>
+          <div class="pack-feat">Perfecta para grupos con ganas</div>
+          <a href="https://humoramarillodespedidas.com/pack-dia-y-noche/" target="_blank" class="pack-cta">Ver este pack →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINCA -->
+<section class="finca">
+  <div class="section-inner">
+    <div class="finca-grid">
+      <div class="reveal">
+        <span class="section-tag">📍 El espacio</span>
+        <h2 class="section-title" style="color:var(--lime)">Finca privada en Yeles, Toledo</h2>
+        <p class="section-sub">A 30 minutos de Madrid tienes un sitio donde hacer lo que os dé la gana sin dar explicaciones a nadie.</p>
+        <div class="finca-facts">
+          <div class="finca-fact"><div class="num">30'</div><div class="lbl">De Madrid</div></div>
+          <div class="finca-fact"><div class="num">100%</div><div class="lbl">Privada</div></div>
+          <div class="finca-fact"><div class="num">0</div><div class="lbl">Vecinos</div></div>
+          <div class="finca-fact"><div class="num">✓</div><div class="lbl">Alojamiento disponible</div></div>
+        </div>
+      </div>
+      <div class="finca-video reveal">
+        <iframe src="https://www.youtube.com/embed/B7bsHLuf79Q" allowfullscreen loading="lazy" title="Finca Humor Amarillo"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="porque">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag">🏆 Por qué elegirnos</span>
+      <h2 class="section-title">Lo que nos hace diferentes</h2>
+      <p class="section-sub">Con más de 15 años en el sector, sabemos lo que hace falta para que una despedida sea realmente memorable.</p>
+    </div>
+    <div class="porque-grid">
+      <div class="porque-item reveal">
+        <div class="porque-ico">🕰️</div>
+        <h3>+15 años de experiencia</h3>
+        <p>Empresa pionera en despedidas en Madrid. No improvisammos: cada detalle está perfeccionado con años de práctica.</p>
+      </div>
+      <div class="porque-item reveal">
+        <div class="porque-ico">🔒</div>
+        <h3>Espacio exclusivo para vosotros</h3>
+        <p>La finca es solo vuestra durante la experiencia. Sin extraños, sin compartir el espacio, sin interrupciones.</p>
+      </div>
+      <div class="porque-item reveal">
+        <div class="porque-ico">💸</div>
+        <h3>Precio cerrado, todo incluido</h3>
+        <p>Lo que ves es lo que pagas. Sin extras sorpresa al final. Actividades + comida desde 55€/persona.</p>
+      </div>
+      <div class="porque-item reveal">
+        <div class="porque-ico">🎙️</div>
+        <h3>Animadores profesionales</h3>
+        <p>No te quedas solo. Nuestros animadores conducen la experiencia y se aseguran de que nadie salga ileso de la risa.</p>
+      </div>
+      <div class="porque-item reveal">
+        <div class="porque-ico">👨‍👩‍👧‍👦</div>
+        <h3>Para todos los grupos</h3>
+        <p>Despedida de soltera, soltero o mixta. Da igual el perfil del grupo: el cachondeo está garantizado.</p>
+      </div>
+      <div class="porque-item reveal">
+        <div class="porque-ico">🤙</div>
+        <h3>Atención personalizada</h3>
+        <p>Responden por teléfono y WhatsApp. Sin formularios eternos, sin esperar días. Hablas directamente con ellos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA RESERVA -->
+<section class="cta-section">
+  <h2>¿A qué esperas? 🔥</h2>
+  <p>Las fechas se llenan rápido. Asegura la tuya ahora y empieza a planear la despedida que nadie va a olvidar.</p>
+  <div class="cta-buttons">
+    <a href="https://humoramarillodespedidas.com/contacto/" target="_blank" class="btn-big btn-white">🎉 Reservar mi despedida</a>
+    <a href="https://api.whatsapp.com/send?phone=34628403004&text=Hola%2C%20quiero%20información%20sobre%20despedidas" target="_blank" class="btn-big btn-dark">💬 Preguntar por WhatsApp</a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-tag" style="background:var(--yellow);color:var(--dark)">📞 Contacto</span>
+      <h2 class="section-title">Habla con nosotros ahora</h2>
+      <p class="section-sub">Sin burocracia. Sin esperas. Contáctanos y te ayudamos a montar la despedida perfecta.</p>
+    </div>
+    <div class="contacto-grid">
+      <div class="contact-card reveal">
+        <a href="tel:628403004">
+          <div class="contact-icon">📞</div>
+          <h3>Teléfono</h3>
+          <p>628 403 004</p>
+          <div class="sub">Llámanos directamente</div>
+        </a>
+      </div>
+      <div class="contact-card reveal">
+        <a href="https://api.whatsapp.com/send?phone=34628403004&text=Hola%2C%20quiero%20información%20sobre%20despedidas" target="_blank">
+          <div class="contact-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p>628 403 004</p>
+          <div class="sub">Respuesta rápida garantizada</div>
+        </a>
+      </div>
+      <div class="contact-card reveal">
+        <a href="mailto:info@humoramarillodespedidas.com">
+          <div class="contact-icon">✉️</div>
+          <h3>Email</h3>
+          <p>email</p>
+          <div class="sub">Para consultas detalladas</div>
+        </a>
+      </div>
+      <div class="contact-card reveal">
+        <a href="https://humoramarillodespedidas.com/contacto/" target="_blank">
+          <div class="contact-icon">🌐</div>
+          <h3>Web oficial</h3>
+          <p>web</p>
+          <div class="sub">Ver todos los packs y actividades</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <a href="https://humoramarillodespedidas.com/" target="_blank">Humor Amarillo Despedidas</a> &nbsp;|&nbsp;
+    <a href="https://humoramarillodespedidas.com/actividades/" target="_blank">Actividades</a> &nbsp;|&nbsp;
+    <a href="https://humoramarillodespedidas.com/contacto/" target="_blank">Contacto y Reservas</a>
+  </p>
+  <p style="margin-top:8px;color:#444;">
+    <a href="https://humoramarillodespedidas.com/aviso-legal/" target="_blank">Aviso legal</a> &nbsp;·&nbsp;
+    <a href="https://humoramarillodespedidas.com/politica-privacidad/" target="_blank">Privacidad</a> &nbsp;·&nbsp;
+    <a href="https://humoramarillodespedidas.com/politica-de-reservas/" target="_blank">Política de reservas</a>
+  </p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://api.whatsapp.com/send?phone=34628403004&text=Hola%2C%20quiero%20información%20sobre%20despedidas" target="_blank" class="float-wa" title="WhatsApp">💬</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
